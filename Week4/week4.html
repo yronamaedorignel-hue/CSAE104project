@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANHS – Senior High School | Campus Notices Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- SPLASH SCREEN -->
+ <!-- SPLASH SCREEN -->
+  <section id="splash" class="screen">
+    <div class="splash-content">
+      <div class="splash-badge">ANHS • SHS</div>
+      <h1>ANHS Senior High School</h1>
+      <p>Campus Notices &amp; Student Portal • Aringay, La Union</p>
+      <div class="spinner" role="status" aria-label="Loading portal"></div>
+      <span class="splash-loading">Loading...</span>
+    </div>
+  </section>
+
+  <!-- LOGIN SCREEN -->
+  <section id="login" class="screen hidden">
+    <form id="logForm" class="auth-card" novalidate>
+      <h1>Log in</h1>
+      <p class="muted small">Sign in to access personalized notices and post updates.</p>
+
+      <label for="logEmail">Email Address</label>
+      <input type="email" id="logEmail" name="email" placeholder="student@anhs.edu.ph" required />
+
+      <label for="logPassword">Password</label>
+      <input type="password" id="logPassword" name="password" placeholder="At least 8 characters" required />
+
+      <p id="logMsg" class="message" aria-live="polite"></p>
+      <button type="submit" class="btn-primary full">Log in</button>
+
+      <p class="auth-switch">New here? <a href="#" id="toRegister">Register an account</a></p>
+      <a href="#" id="loginBack" class="back-link">← Back to Portal</a>
+    </form>
+  </section>
+
+  <!-- REGISTER SCREEN -->
+  <section id="register" class="screen hidden">
+    <form id="regForm" class="auth-card" novalidate>
+      <h1>Create Account</h1>
+      <p class="muted small">Register for Aringay National High School – SHS Notices.</p>
+
+      <label for="regName">Full Name</label>
+      <input type="text" id="regName" name="name" placeholder="Enter your full name" required />
+
+      <label for="regEmail">Email Address</label>
+      <input type="email" id="regEmail" name="email" placeholder="Enter your email" required />
+
+      <label for="regPassword">Password</label>
+      <input type="password" id="regPassword" name="password" placeholder="At least 8 characters" required />
+
+      <label for="regConfirm">Confirm Password</label>
+      <input type="password" id="regConfirm" name="confirm" placeholder="Confirm your password" required />
+
+      <p id="regMsg" class="message" aria-live="polite"></p>
+      <button type="submit" class="btn-primary full">Create account</button>
+
+      <p class="auth-switch">Already have an account? <a href="#" id="toLogin">Log in here</a></p>
+      <a href="#" id="registerBack" class="back-link">← Back to Portal</a>
+    </form>
+  </section>
+
+  <!-- MAIN PORTAL & NOTICES BOARD -->
+  <div id="home" class="hidden">
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <span>Aringay, La Union • Senior High School</span>
+        <div class="top-links">
+          <a href="#notices">Notices</a>
+          <a href="#tracks">SHS Tracks</a>
+          <a href="#deadlines">Deadlines</a>
+          <a href="https://web.facebook.com/anhsshs2016" target="_blank" rel="noopener">Facebook Page</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <img src="aring.png" alt="ANHS Senior High School Logo" class="brand-logo" />
+          <div>
+            <h1>ANHS Senior High School</h1>
+            <p>Campus Notices Board</p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="#notices">Notices</a></li>
+            <li><a href="#tracks">Tracks</a></li>
+            <li><a href="#submit">Post Notice</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="themeToggle" class="btn-outline">Dark Mode</button>
+          <div id="guestButtons" class="auth-group">
+            <button type="button" id="homeLogin" class="btn-ghost">Login</button>
+            <button type="button" id="homeRegister" class="btn-primary">Register</button>
+          </div>
+          <div id="userButtons" class="auth-group hidden">
+            <span id="userGreeting" class="greeting-pill"></span>
+            <button type="button" id="logout" class="btn-danger">Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="hero-tag">Aringay National High School • SHS</span>
+        <h2>Future-Ready Senior High Learners.</h2>
+        <p>Official campus announcements, strand reminders, deadlines, and school updates in one clean board.</p>
+
+        <div class="gateway-grid">
+          <a href="#notices" class="gateway-card">
+            <strong>Campus Notices</strong>
+            <span>Latest announcements</span>
+          </a>
+          <a href="#tracks" class="gateway-card">
+            <strong>Academic Tracks</strong>
+            <span>STEM, ABM, HUMSS, TVL</span>
+          </a>
+          <a href="#deadlines" class="gateway-card">
+            <strong>Deadlines</strong>
+            <span>Exam &amp; submission dates</span>
+          </a>
+          <a href="#submit" class="gateway-card">
+            <strong>Post a Notice</strong>
+            <span>Share an announcement</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main id="main-content" class="container page-main">
+      <div class="main-grid">
+        <div>
+          <section id="notices" aria-labelledby="notices-heading">
+            <div class="section-head">
+              <h2 id="notices-heading">Latest Campus Notices</h2>
+              <span id="noticeCount" class="count-pill">4 notices</span>
+            </div>
+
+            <div class="filter-bar">
+              <input type="search" id="search" placeholder="Search notices by title or keyword..." aria-label="Search notices" />
+              <div class="pills" role="group" aria-label="Notice categories">
+                <button type="button" class="pill active" data-filter="all">All</button>
+                <button type="button" class="pill" data-filter="Academic">Academic</button>
+                <button type="button" class="pill" data-filter="Event">Event</button>
+                <button type="button" class="pill" data-filter="General">General</button>
+              </div>
+            </div>
+
+            <div id="noticesList" class="notices-grid"></div>
+          </section>
+
+          <section id="tracks" class="panel" aria-labelledby="tracks-heading">
+            <h2 id="tracks-heading">Senior High School Offerings</h2>
+            <div class="tracks-grid">
+              <article class="track-card">
+                <span class="badge">STEM</span>
+                <h3>Science, Technology, Engineering &amp; Mathematics</h3>
+                <p>Focused on analytical problem-solving, research, computing, and sciences.</p>
+              </article>
+              <article class="track-card">
+                <span class="badge">ABM &amp; HUMSS</span>
+                <h3>Accountancy, Business &amp; Humanities</h3>
+                <p>Builds leadership, financial literacy, communication, and social awareness.</p>
+              </article>
+              <article class="track-card">
+                <span class="badge">TVL</span>
+                <h3>Technical-Vocational-Livelihood</h3>
+                <p>Hands-on practical skills and industry-aligned competencies for learners.</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="submit" class="panel" aria-labelledby="submit-heading">
+            <h2 id="submit-heading">Post a Notice</h2>
+            <form id="noticeForm">
+              <div class="form-2col">
+                <div class="field">
+                  <label for="title">Title</label>
+                  <input type="text" id="title" name="title" placeholder="Notice title" maxlength="100" required />
+                </div>
+                <div class="field">
+                  <label for="category">Category</label>
+                  <select id="category" name="category">
+                    <option value="Academic">Academic</option>
+                    <option value="Event">Event</option>
+                    <option value="General">General</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-2col">
+                <div class="field">
+                  <label for="date">Date</label>
+                  <input type="date" id="date" name="date" />
+                </div>
+                <div class="field">
+                  <label for="email">Your Email</label>
+                  <input type="email" id="email" name="email" placeholder="name@example.com" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="3" placeholder="Write the campus announcement..." required></textarea>
+              </div>
+
+              <p id="noticeMsg" class="message" aria-live="polite"></p>
+              <button type="submit" class="btn-primary">Post Notice</button>
+            </form>
+          </section>
+        </div>
+
+        <aside id="deadlines" class="panel sticky-side" aria-labelledby="deadlines-heading">
+          <h2 id="deadlines-heading">Upcoming Deadlines</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Activity</th>
+                <th scope="col">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Quarter exam clearance</td>
+                <td><time datetime="2026-11-20">Nov. 20, 2026</time></td>
+              </tr>
+              <tr>
+                <td>Coding challenge sign-up</td>
+                <td><time datetime="2026-11-25">Nov. 25, 2026</time></td>
+              </tr>
+              <tr>
+                <td>Research proposal submission</td>
+                <td><time datetime="2026-11-28">Nov. 28, 2026</time></td>
+              </tr>
+              <tr>
+                <td>Campus clean-up &amp; tree care</td>
+                <td><time datetime="2026-11-30">Nov. 30, 2026</time></td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3>About ANHS – SHS</h3>
+            <ul>
+              <li><a href="#notices">Campus Notices</a></li>
+              <li><a href="#tracks">Academic Tracks</a></li>
+              <li><a href="#deadlines">Upcoming Deadlines</a></li>
+              <li><a href="#submit">Post a Notice</a></li>
+              <li><a href="https://web.facebook.com/anhsshs2016" target="_blank" rel="noopener">Official Facebook Page</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>SHS Offerings</h3>
+            <ul>
+              <li><a href="#tracks">STEM Strand</a></li>
+              <li><a href="#tracks">ABM Strand</a></li>
+              <li><a href="#tracks">HUMSS Strand</a></li>
+              <li><a href="#tracks">TVL Strand</a></li>
+            </ul>
+
+            <h3 class="footer-subhead">Student Support</h3>
+            <ul>
+              <li><a href="#deadlines">Exam &amp; Clearance Info</a></li>
+              <li><a href="#submit">Announcement Guidelines</a></li>
+              <li><a href="#main-content">Back to Portal Top</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Campus Activities</h3>
+            <ul>
+              <li><a href="#deadlines">Coding Challenge</a></li>
+              <li><a href="#deadlines">Research Submissions</a></li>
+              <li><a href="#deadlines">Campus Clean-Up Drive</a></li>
+            </ul>
+
+            <h3 class="footer-subhead">School Info</h3>
+            <ul>
+              <li><a href="https://web.facebook.com/anhsshs2016" target="_blank" rel="noopener">SHS Updates &amp; News</a></li>
+              <li><a href="#notices">Recent Bulletins</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Portal Access</h3>
+            <ul>
+              <li><a href="#login" id="footerLogin">Student / Faculty Login</a></li>
+              <li><a href="#register" id="footerRegister">Create Portal Account</a></li>
+              <li><a href="#submit">Submit Campus Notice</a></li>
+            </ul>
+
+            <div class="footer-contact">
+              <strong>ANHS – Senior High School</strong>
+              <p>Poblacion / Aringay, La Union<br />2503 La Union, Philippines</p>
+              <p>Reference: facebook.com/anhsshs2016</p>
+              <p>Email: notices@anhs-shs.edu.ph</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-brand-row">
+          <img src="aring.png" alt="ANHS Senior High School Logo" class="footer-logo-img" />
+          <div>
+            <div class="footer-school-name">ANHS Senior High School</div>
+            <div class="footer-school-sub">Aringay National High School • Aringay, La Union</div>
+          </div>
+        </div>
+
+        <hr class="footer-divider" />
+
+        <div class="footer-bottom">
+          <div class="footer-legal">
+            <span>Campus Notices Portal</span>
+            <a href="#notices">Announcements</a>
+            <a href="#main-content">Back to top ↑</a>
+          </div>
+          <div class="footer-socials" aria-label="Social links">
+            <a href="https://web.facebook.com/anhsshs2016" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+            <a href="#notices" aria-label="Notices">N</a>
+            <a href="#tracks" aria-label="Tracks">T</a>
+            <a href="#deadlines" aria-label="Deadlines">D</a>
+            <a href="#submit" aria-label="Post">P</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
